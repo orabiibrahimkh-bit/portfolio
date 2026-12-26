@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orabi Ibrahim, BIM model checking</title>
+<meta name="description" content="MEP openings found in a public IFC clinic model, how the results were checked, and what could not be confirmed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f3f3f3);--mute:light-dark(#595959,#b0b0b0);--red:light-dark(#d4002a,#ff5470);--slab:light-dark(#e6e6e6,#2b2b2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,48px) 48px}
+header{border-top:12px solid var(--ink);padding-top:20px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;font-stretch:112%;margin:20px 0 14px;max-width:18ch}
+h2{font-size:26px;line-height:1.15;font-weight:800;font-stretch:112%;margin:0 0 12px}
+p{max-width:68ch;margin:0 0 14px}.mute{color:var(--mute);font-size:14px}a{color:inherit;text-underline-offset:3px}
+section{border-top:3px solid var(--ink);margin-top:44px;padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:12px 40px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px;align-items:center}
+svg{width:100%;height:auto;display:block}
+.el{fill:var(--slab);stroke:var(--ink);stroke-width:1.2}.o{fill:var(--bg);stroke:var(--red);stroke-width:2.6}.o.drill{stroke:var(--mute);stroke-dasharray:2 1.5}
+text{font-family:Archivo,Arial,sans-serif;fill:var(--ink)}.id{font-size:17px;font-weight:700}.sz{font-weight:400}
+dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--slab);align-items:baseline}
+dt{font-size:44px;line-height:1;font-weight:800;font-stretch:112%;color:var(--red)}dd{margin:0}
+ul{margin:0;padding-left:20px}li{margin:0 0 8px;max-width:68ch}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--slab);vertical-align:top}th{border-bottom:2px solid var(--ink)}
+@media(max-width:760px){.top,section{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:minmax(0,1fr)}thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--slab)}td{border:0;padding:3px 0 3px 7em}td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-7em;color:var(--mute)}}
+</style></head><body><main>
+<header><p><b>Orabi Ibrahim</b>, Senior MEP BIM Engineer, Dubai. <a href="https://www.linkedin.com/in/orabi-ibrahim/">LinkedIn profile</a></p>
+<div class="top"><div><h1>Finding where services cross the building</h1>
+<p>A personal project. A Python tool reads the structural and MEP models as IFC, finds where ducts and pipes cross a wall or slab, and proposes an opening. It gives an Excel schedule, drawings and an IFC file of the openings.</p>
+<p class="mute">I am an engineer who coordinates MEP models. The code was written with an AI coding assistant.</p></div>
+<figure style="margin:0"><svg viewBox="54 36 777 396" role="img" aria-label="Plan of part of a second-floor slab with six numbered openings"><path class="el" fill-rule="evenodd" d="M342.0,421.9L341.9,421.9L341.9,421.9L341.9,421.9L338.5,413.5L338.4,413.5L338.4,413.5L338.5,413.5L334.8,405.3L334.8,405.3L334.8,405.3L334.8,405.3L332.3,400.0L330.9,397.2L330.8,397.1L330.8,397.1L330.9,397.1L326.8,389.1L326.8,389.1L326.8,389.1L326.7,389.1L326.7,389.1L326.7,389.1L322.4,381.2L317.8,373.4L313.0,365.8L308.0,358.2L302.8,350.9L297.4,343.7L297.3,343.7L297.3,343.7L297.3,343.7L62.0,343.7L62.0,44.0L415.2,44.0L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L415.2,178.5L590.3,178.5L590.3,178.5L590.3,178.5L590.3,44.0L823.0,44.0L823.0,342.0L605.3,342.0L605.3,342.1L605.3,342.0L599.7,349.2L599.7,349.2L597.1,352.9L594.4,356.6L589.3,364.1L585.6,369.9L584.4,371.8L579.8,379.6L575.3,387.5L575.3,387.5L575.3,387.5L571.1,395.5L571.2,395.5L571.2,395.5L571.1,395.5L567.1,403.7L567.2,403.7L567.2,403.7L567.1,403.7L563.4,411.9L563.4,411.9L563.4,412.0L563.3,412.0L559.8,420.3L559.9,420.3L559.9,420.3L559.8,420.3L558.4,424.0L342.8,424.0L342.0,421.9Z"/><circle class="o proposed" cx="70.1" cy="135.0" r="5.6"/><circle class="o proposed" cx="70.1" cy="63.9" r="5.6"/><circle class="o proposed" cx="80.0" cy="295.3" r="4.0"/><circle class="o proposed" cx="238.4" cy="335.8" r="4.0"/><path class="o proposed" d="M245.1,319.6L245.1,313.1L232.2,313.1L232.2,319.6L245.1,319.6Z"/><circle class="o drill" cx="271.8" cy="239.4" r="2.4"/><text class="id" x="84" y="141">084<tspan class="sz" dx="7">Ø175</tspan></text><text class="id" x="84" y="70">085<tspan class="sz" dx="7">Ø175</tspan></text><text class="id" x="94" y="301">088<tspan class="sz" dx="7">Ø125</tspan></text><text class="id" x="254" y="341">093<tspan class="sz" dx="7">Ø125</tspan></text><text class="id" x="254" y="321">094<tspan class="sz" dx="7">200 x 100</tspan></text><text class="id" x="284" y="245">097<tspan class="sz" dx="7">Ø75</tspan></text></svg><figcaption class="mute">Part of the second-floor slab in a public clinic model, with opening numbers and sizes in mm. Red: proposed opening. Grey dashes: a small pipe, to cast in or drill.</figcaption></figure></div></header>
+<section><h2>How the results were checked</h2><dl>
+<div><dt>3,516</dt><dd>real clashes confirmed by a separate geometry library. The tool had reported all of them.</dd></div>
+<div><dt>1,404</dt><dd>service and opening pairs checked. Every service was fully inside its opening, with the full clearance.</dd></div>
+<div><dt>1,068</dt><dd>structural elements read again with a second, unrelated IFC reader. All were in the same place.</dd></div>
+<div><dt>313</dt><dd>openings exported as IFC and opened in the second reader. All were in or through the right element. One sits on a slab edge and is marked for review.</dd></div></dl></section>
+<section><h2>What the check could not confirm</h2><ul>
+<li>768 possible pairs could not be checked. Most are open-web joists, whose shapes are not closed solids.</li>
+<li>The source models are IFC2x3 and the openings are exported as IFC4. The result has not been opened in Revit yet.</li>
+<li>Curved and irregular walls are flagged for a person, not sized.</li>
+<li>Openings already in the model are listed, but their clearance is not checked.</li>
+<li>The check covers geometry only. A structural engineer must approve every opening.</li></ul></section>
+<section><h2>The six openings in the drawing</h2><table><thead><tr><th>ID</th><th>Status</th><th>Size (mm)</th><th>X (m)</th><th>Y (m)</th><th>Service</th></tr></thead><tbody><tr><td data-l="ID">OP-SECOND-084</td><td data-l="Status">Proposed</td><td data-l="Size (mm)">Ø175</td><td data-l="X (m)">-23.374</td><td data-l="Y (m)">37.991</td><td data-l="Service">Waste</td></tr><tr><td data-l="ID">OP-SECOND-085</td><td data-l="Status">Proposed</td><td data-l="Size (mm)">Ø175</td><td data-l="X (m)">-23.374</td><td data-l="Y (m)">39.095</td><td data-l="Service">Waste</td></tr><tr><td data-l="ID">OP-SECOND-088</td><td data-l="Status">Proposed</td><td data-l="Size (mm)">Ø125</td><td data-l="X (m)">-23.221</td><td data-l="Y (m)">35.505</td><td data-l="Service">Waste</td></tr><tr><td data-l="ID">OP-SECOND-093</td><td data-l="Status">Proposed</td><td data-l="Size (mm)">Ø125</td><td data-l="X (m)">-20.763</td><td data-l="Y (m)">34.876</td><td data-l="Service">Waste</td></tr><tr><td data-l="ID">OP-SECOND-094</td><td data-l="Status">Proposed, 2 combined</td><td data-l="Size (mm)">200 x 100</td><td data-l="X (m)">-20.760</td><td data-l="Y (m)">35.178</td><td data-l="Service">Cold and hot water</td></tr><tr><td data-l="ID">OP-SECOND-097</td><td data-l="Status">Small pipe: cast in or drill?</td><td data-l="Size (mm)">Ø75</td><td data-l="X (m)">-20.246</td><td data-l="Y (m)">36.372</td><td data-l="Service">Cold water</td></tr></tbody></table></section>
+<section><h2>Source and credit</h2><p>Not a client project. Input models: BSI (2020) “Medical-Dental Test Files”, buildingSMART International, licensed CC BY 4.0, from <a href="https://github.com/buildingsmart-community/Community-Sample-Test-Files">the buildingSMART sample files</a>. The openings were added by this tool.</p></section>
+</main></body></html>
